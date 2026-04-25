@@ -350,7 +350,7 @@
             if (credEl)  credEl.textContent  = fmtKr(totalCredit);
             if (totalEl) totalEl.textContent = fmtKr(totalPay);
             if (applyLink) {
-                const u = new URL('https://www.resursbank.dk/lan-penge/billan/ansog');
+                const u = new URL('https://www.resursbank.dk/lan-penge/billan');
                 if (principal > 0) {
                     u.searchParams.set('amount', String(Math.round(principal)));
                     u.searchParams.set('months', String(months));
