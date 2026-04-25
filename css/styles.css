@@ -349,6 +349,13 @@ p { margin: 0 0 1em; }
     background: #1a2532;
 }
 
+.hero__visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 .hero__visual svg {
     width: 100%;
     height: 100%;
@@ -485,17 +492,37 @@ p { margin: 0 0 1em; }
 }
 
 .car__media {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     background: linear-gradient(135deg, #1a4d7a, #082742);
     position: relative;
-    display: grid;
-    place-items: center;
+    display: block;
+    overflow: hidden;
+}
+
+.car__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms ease;
+}
+
+.car:hover .car__media img {
+    transform: scale(1.04);
 }
 
 .car__media svg {
     width: 70%;
     height: auto;
     color: rgba(255, 255, 255, 0.92);
+}
+
+.car__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.car__title a:hover {
+    color: var(--color-accent-dark);
 }
 
 .car__tag {
@@ -565,34 +592,87 @@ p { margin: 0 0 1em; }
     font-size: 1.2rem;
 }
 
-/* Filters */
-.filters {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 2rem;
-}
-
-.filters button {
+/* Filters bar (used on biler.php) */
+.filters-bar {
     background: #fff;
     border: 1px solid var(--color-border);
-    border-radius: 999px;
-    padding: 0.55rem 1.15rem;
-    font-size: 0.9rem;
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.25rem 1rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.filters-bar__row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.filters-bar__field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.filters-bar__field label {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.filters-bar__field input,
+.filters-bar__field select {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font: inherit;
     color: var(--color-text);
-    cursor: pointer;
-    transition: background var(--transition), color var(--transition), border-color var(--transition);
+    width: 100%;
+    transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.filters button:hover {
+.filters-bar__field input:focus,
+.filters-bar__field select:focus {
+    outline: none;
     border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(13, 53, 89, 0.12);
 }
 
-.filters button.is-active {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: #fff;
+.filters-bar__field--grow {
+    grid-column: span 2;
+}
+
+.filters-bar__actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+.filters-bar__count {
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    font-weight: 600;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1.25rem;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+}
+
+.empty-state h3 {
+    margin-bottom: 0.5rem;
 }
 
 /* Owner / About */
@@ -1009,4 +1089,483 @@ p { margin: 0 0 1em; }
     .cats { grid-template-columns: 1fr; }
     .usps__grid { grid-template-columns: 1fr 1fr; }
     .footer__grid { grid-template-columns: 1fr; }
+    .filters-bar__row { grid-template-columns: 1fr 1fr; }
+    .filters-bar__field--grow { grid-column: span 2; }
+    .cardetail { grid-template-columns: 1fr; }
+    .admin-table table { font-size: 0.85rem; }
+    .admin-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Car detail page
+   ========================================================================== */
+.cardetail {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.gallery {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.gallery__main {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #f1f3f7;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.gallery__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery__main--placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--color-muted);
+    font-style: italic;
+    aspect-ratio: 4 / 3;
+}
+
+.gallery__thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+    gap: 0.5rem;
+}
+
+.gallery__thumb {
+    background: none;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--transition), transform var(--transition);
+    aspect-ratio: 4 / 3;
+}
+
+.gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery__thumb:hover {
+    transform: translateY(-2px);
+}
+
+.gallery__thumb.is-active {
+    border-color: var(--color-accent);
+}
+
+.cardetail__side {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 96px;
+}
+
+.cardetail__price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+    margin-bottom: 1rem;
+}
+
+.cardetail__specs {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.25rem;
+}
+
+.cardetail__specs th,
+.cardetail__specs td {
+    text-align: left;
+    padding: 0.5rem 0.25rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.93rem;
+    vertical-align: top;
+}
+
+.cardetail__specs th {
+    color: var(--color-muted);
+    font-weight: 500;
+    width: 45%;
+}
+
+.cardetail__specs td {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+
+.cardetail__cta {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.cardetail__cta .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+.cardetail__location {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin: 0;
+    text-align: center;
+}
+
+.cardetail__description {
+    margin-top: 3rem;
+    max-width: 760px;
+}
+
+/* ==========================================================================
+   Resurs Bank partner block + extended calculator
+   ========================================================================== */
+.resurs-partner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid #ec1c24;
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.25rem;
+}
+
+.resurs-partner__logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background: #ec1c24;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    flex: none;
+    box-shadow: 0 6px 16px rgba(236, 28, 36, 0.25);
+}
+
+.resurs-partner__mark {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.resurs-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.resurs-disclaimer {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    margin-top: 1rem;
+}
+
+.calc__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.calc__powered {
+    font-size: 0.7rem;
+    background: #ec1c24;
+    color: #fff;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.calc__breakdown {
+    margin-top: 1rem;
+    border-top: 1px dashed var(--color-border);
+    padding-top: 0.85rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.calc__breakdown div {
+    display: flex;
+    justify-content: space-between;
+}
+
+.calc__breakdown strong {
+    color: var(--color-primary-dark);
+}
+
+/* ==========================================================================
+   Admin panel
+   ========================================================================== */
+.admin-body {
+    background: #f6f7f9;
+    color: var(--color-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.admin-body--center {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+}
+
+.admin-login {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+}
+
+.admin-bar {
+    background: var(--color-primary-dark);
+    color: #fff;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin-bar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fff;
+}
+
+.admin-bar__brand .brand__mark {
+    background: var(--color-accent);
+    color: var(--color-primary-dark);
+}
+
+.admin-bar__nav {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.admin-bar__nav a {
+    color: #c8d0d8;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.admin-bar__nav a:hover {
+    color: var(--color-accent);
+}
+
+.admin-main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.admin-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-table {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.admin-table th {
+    background: #f1f3f7;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table__thumb {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: #eef0f4;
+    display: block;
+}
+
+.admin-table__thumb--empty {
+    display: grid;
+    place-items: center;
+    color: var(--color-muted);
+}
+
+.admin-table__actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.admin-table__actions .btn {
+    margin-left: 0.35rem;
+}
+
+.admin-form {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-form fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+}
+
+.admin-form legend {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.85rem;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.admin-grid .form__row {
+    margin: 0;
+}
+
+.admin-form__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+}
+
+.admin-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.admin-image {
+    background: #f6f7f9;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.admin-image form {
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.alert {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+}
+
+.alert--err {
+    background: #fdecec;
+    color: #a3261c;
+    border-color: #f4c0bb;
+}
+
+.alert--ok {
+    background: #ecf6ee;
+    color: #1f6c3a;
+    border-color: #c1e1c8;
+}
+
+.btn--sm {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.82rem;
+}
+
+.btn--danger {
+    background: #d33b32;
+    color: #fff;
+}
+
+.btn--danger:hover {
+    background: #a52d27;
+    color: #fff;
+}
+
+@media (max-width: 880px) {
+    .filters-bar__row { grid-template-columns: 1fr 1fr 1fr; }
+    .admin-grid { grid-template-columns: 1fr 1fr; }
+    .cardetail__side { position: static; }
+}
+

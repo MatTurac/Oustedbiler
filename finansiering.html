@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finansiering — Ousted Biler</title>
-<meta name="description" content="Få hjælp til finansiering af din næste bil hos Ousted Biler i Hvalsø. Beregn din ydelse, og kontakt os for en uforpligtende samtale om mulighederne.">
+<meta name="description" content="Finansiering af din næste brugte bil hos Ousted Biler i Hvalsø — i samarbejde med Resurs Bank. Beregn din månedlige ydelse og send ansøgning direkte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -53,8 +53,8 @@
 <section class="page-head">
     <div class="container">
         <div class="page-head__crumbs"><a href="index.html">Forside</a> &nbsp;/&nbsp; Finansiering</div>
-        <h1>Finansiering af din næste bil</h1>
-        <p>Vi gør det nemt at komme i gang. Beregn et estimat på din månedlige ydelse — og lad os hjælpe med at finde den rigtige løsning.</p>
+        <h1>Finansiering — i samarbejde med Resurs Bank</h1>
+        <p>Vi gør det nemt at låne til din næste bil. Beregn ydelsen, få et estimat med ÅOP og send din ansøgning direkte til Resurs Bank.</p>
     </div>
 </section>
 
@@ -62,56 +62,95 @@
     <div class="container">
         <div class="finance">
             <div>
-                <span class="section__eyebrow">Sådan fungerer det</span>
-                <h2>Nem finansiering — uden besvær</h2>
-                <p>Vi samarbejder med anerkendte finansieringspartnere, så du nemt kan låne til din nye brugte bil. Sammen finder vi den løsning, der passer til netop din økonomi og dine ønsker.</p>
+                <div class="resurs-partner">
+                    <div class="resurs-partner__logo" aria-hidden="true">
+                        <span class="resurs-partner__mark">R</span>
+                    </div>
+                    <div>
+                        <span class="section__eyebrow">Vores finansieringspartner</span>
+                        <h2 style="margin:.15rem 0 .35rem">Resurs Bank</h2>
+                        <p style="margin:0">En af Skandinaviens største spillere på bilfinansiering — markedsledende i Danmark med fleksible lån og hurtigt kreditsvar.</p>
+                    </div>
+                </div>
+
                 <ul class="finance__list">
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-                        <span><strong>Hurtigt svar.</strong> Få typisk svar på din ansøgning i løbet af kort tid.</span>
+                        <span><strong>Hurtigt svar.</strong> Få typisk svar på din ansøgning på få minutter.</span>
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-                        <span><strong>Fleksibel løbetid.</strong> Vælg den løbetid, der passer din økonomi — typisk 12–96 måneder.</span>
+                        <span><strong>Fleksibel løbetid.</strong> Vælg mellem 12 og 96 måneder så ydelsen passer dig.</span>
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-                        <span><strong>Med eller uden udbetaling.</strong> Indfri tidligere uden ekstra omkostninger hos de fleste partnere.</span>
+                        <span><strong>Med eller uden udbetaling.</strong> Du kan låne hele bilen eller lægge en udbetaling — som det passer din økonomi.</span>
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-                        <span><strong>Vi klarer papirarbejdet.</strong> Du underskriver — og vi sørger for resten.</span>
+                        <span><strong>Vi klarer papirarbejdet.</strong> Du underskriver — vi sørger for resten.</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                        <span><strong>Ekstraordinær indfrielse.</strong> Du kan altid betale ekstra eller indfri lånet før tid uden gebyrer.</span>
                     </li>
                 </ul>
-                <a href="kontakt.html" class="btn btn--primary btn--lg" style="margin-top:1.5rem">Få et tilbud</a>
+
+                <div class="resurs-actions">
+                    <a href="https://www.resursbank.dk/lan-penge/billan/ansog" target="_blank" rel="noopener" class="btn btn--accent btn--lg">Søg billån hos Resurs Bank</a>
+                    <a href="kontakt.html" class="btn btn--ghost btn--lg">Få et tilbud fra os</a>
+                </div>
+                <p class="resurs-disclaimer">
+                    Resurs Bank A/S, CVR 36041752 — godkendt og under tilsyn af Finanstilsynet.
+                </p>
             </div>
 
-            <aside class="calc" aria-label="Beregn ydelse">
-                <h3>Beregn din ydelse</h3>
-                <p style="color:var(--color-muted);font-size:.9rem;margin-top:-.4rem">Estimat — kontakt os for et konkret tilbud.</p>
+            <aside class="calc" id="beregner" aria-label="Beregn ydelse">
+                <div class="calc__header">
+                    <h3>Beregn din månedlige ydelse</h3>
+                    <span class="calc__powered">Beregner · Resurs Bank</span>
+                </div>
+                <p style="color:var(--color-muted);font-size:.9rem;margin-top:-.4rem">Vejledende — endeligt tilbud kræver kreditgodkendelse.</p>
 
                 <div class="calc__row">
                     <label>Bilens pris <span id="calc-price-val">150.000 kr.</span></label>
-                    <input type="range" id="calc-price" min="30000" max="500000" step="5000" value="150000">
+                    <input type="range" id="calc-price" min="30000" max="600000" step="5000" value="150000">
                 </div>
                 <div class="calc__row">
                     <label>Udbetaling <span id="calc-down-val">20.000 kr.</span></label>
-                    <input type="range" id="calc-down" min="0" max="200000" step="5000" value="20000">
+                    <input type="range" id="calc-down" min="0" max="300000" step="5000" value="20000">
                 </div>
                 <div class="calc__row">
-                    <label>Løbetid <span id="calc-term-val">60 mdr.</span></label>
-                    <input type="range" id="calc-term" min="12" max="96" step="6" value="60">
+                    <label>Løbetid <span id="calc-term-val">72 mdr.</span></label>
+                    <input type="range" id="calc-term" min="12" max="96" step="6" value="72">
                 </div>
                 <div class="calc__row">
-                    <label>Rente (årlig) <span id="calc-rate-val">5,95 %</span></label>
-                    <input type="range" id="calc-rate" min="2" max="12" step="0.05" value="5.95">
+                    <label>Debitorrente p.a. <span id="calc-rate-val">6,95 %</span></label>
+                    <input type="range" id="calc-rate" min="3.5" max="12" step="0.05" value="6.95">
                 </div>
 
                 <div class="calc__result">
                     <div class="calc__result-label">Estimeret månedlig ydelse</div>
                     <div class="calc__result-amount" id="calc-result">—</div>
                 </div>
-                <div class="calc__disclaimer">Beregningen er vejledende og uden gebyrer. Endeligt tilbud kræver kreditgodkendelse.</div>
+
+                <div class="calc__breakdown">
+                    <div><span>Stiftelsesomkostninger</span><strong id="calc-fee">1.495 kr.</strong></div>
+                    <div><span>ÅOP (cirka)</span><strong id="calc-aop">—</strong></div>
+                    <div><span>Samlet kreditbeløb</span><strong id="calc-total-credit">—</strong></div>
+                    <div><span>Samlet tilbagebetaling</span><strong id="calc-total-pay">—</strong></div>
+                </div>
+
+                <a id="calc-apply" href="https://www.resursbank.dk/lan-penge/billan/ansog" target="_blank" rel="noopener"
+                    class="btn btn--accent btn--lg" style="width:100%;justify-content:center;margin-top:1rem">
+                    Søg dette lån hos Resurs Bank →
+                </a>
+
+                <div class="calc__disclaimer">
+                    Eks. på lånebeløb 130.000 kr., 72 mdr., debitorrente 6,95 %, stiftelse 1.495 kr.,
+                    ÅOP ~7,8 %, samlet tilbagebetaling ~160.000 kr. Renten fastsættes individuelt
+                    efter kreditvurdering hos Resurs Bank.
+                </div>
             </aside>
         </div>
     </div>
@@ -126,15 +165,27 @@
         <div class="cats">
             <div class="cat">
                 <h3>Hvor meget skal jeg lægge i udbetaling?</h3>
-                <p>Det afhænger af bilens pris og din økonomi. Mange vælger 10–20 %, men det er muligt at låne mere. Snak med os om mulighederne.</p>
+                <p>Det afhænger af bilens pris og din økonomi. Mange vælger 10–20 %, men du kan også låne hele beløbet. Sammen finder vi den rette løsning.</p>
             </div>
             <div class="cat">
                 <h3>Hvor lang løbetid kan jeg vælge?</h3>
-                <p>Typisk mellem 12 og 96 måneder. Længere løbetid betyder lavere månedlig ydelse — men højere samlet rente.</p>
+                <p>Resurs Bank tilbyder typisk 12–96 måneder. Længere løbetid giver lavere ydelse — men højere samlet rente.</p>
             </div>
             <div class="cat">
-                <h3>Tager I min bil i bytte?</h3>
-                <p>Ja, vi giver gerne et tilbud på din nuværende bil i bytte for en fra vores plads. Skriv til os, så vurderer vi den.</p>
+                <h3>Tager I min nuværende bil i bytte?</h3>
+                <p>Ja, vi giver gerne et bud på din bil i bytte mod en fra vores plads. Skriv til os — så vurderer vi den.</p>
+            </div>
+            <div class="cat">
+                <h3>Hvor hurtigt kan jeg få svar?</h3>
+                <p>Når din ansøgning er sendt til Resurs Bank, får du typisk svar på få minutter — på hverdage indenfor normal åbningstid.</p>
+            </div>
+            <div class="cat">
+                <h3>Kan jeg indfri lånet før tid?</h3>
+                <p>Ja. Hos Resurs Bank kan du altid betale ekstra eller indfri lånet før tid — uden ekstra gebyrer.</p>
+            </div>
+            <div class="cat">
+                <h3>Hvilken dokumentation skal jeg bruge?</h3>
+                <p>Typisk MitID, seneste lønseddel og årsopgørelse. Vi guider dig igennem trin for trin.</p>
             </div>
         </div>
     </div>
@@ -144,7 +195,7 @@
     <section class="cta">
         <div>
             <h2>Klar til en uforpligtende snak?</h2>
-            <p>Ring eller skriv — vi guider dig igennem mulighederne, så du kan tage en beslutning på et klart grundlag.</p>
+            <p>Ring eller skriv — vi guider dig igennem mulighederne hos Resurs Bank, så du kan tage en beslutning på et klart grundlag.</p>
         </div>
         <div style="display:flex;gap:.75rem;flex-wrap:wrap">
             <a href="tel:+4560134109" class="btn btn--accent btn--lg">Ring nu</a>
@@ -197,7 +248,7 @@
         </div>
         <div class="footer__bottom">
             <span>© <span id="year"></span> Ousted Biler · CVR ved henvendelse</span>
-            <span><a href="#">Privatlivspolitik</a></span>
+            <span><a href="admin/login.php">Admin</a> · <a href="#">Privatlivspolitik</a></span>
         </div>
     </div>
 </footer>

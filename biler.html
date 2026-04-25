@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biler til salg — Ousted Biler</title>
-<meta name="description" content="Se vores aktuelle udvalg af brugte biler i Hvalsø — familiebiler, førstegangsbiler, miljøvenlige modeller og luksusbiler. Alle biler er klargjort.">
+<meta name="description" content="Se vores aktuelle udvalg af brugte biler i Hvalsø — søg på mærke, brændstof, gear, årgang, pris og kilometer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -54,168 +54,86 @@
     <div class="container">
         <div class="page-head__crumbs"><a href="index.html">Forside</a> &nbsp;/&nbsp; Biler til salg</div>
         <h1>Vores aktuelle udvalg</h1>
-        <p>Alle biler er klargjort og klar til prøvekørsel. Ring eller skriv for opdateret information og syn af bilen.</p>
+        <p>Alle biler er klargjort og klar til prøvekørsel. Brug filtrene for at finde din næste bil hurtigt.</p>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
-        <div class="filters" role="tablist" aria-label="Filtrer biler">
-            <button data-filter="alle" class="is-active">Alle biler</button>
-            <button data-filter="familie">Familiebiler</button>
-            <button data-filter="forste">Førstegangsbiler</button>
-            <button data-filter="miljo">Miljøvenlige</button>
-            <button data-filter="luksus">Luksus</button>
-            <button data-filter="dagligdag">Dagligdag</button>
-        </div>
 
-        <div class="cars">
-            <article class="car" data-category="familie dagligdag">
-                <div class="car__media">
-                    <span class="car__tag">Klargjort</span>
-                    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 95 L25 60 Q40 40 70 38 L130 36 Q160 38 175 60 L190 95 L190 105 L10 105 Z" fill="#e8ebf0"/><path d="M40 60 L70 42 L130 40 L160 60 L160 90 L40 90 Z" fill="#0d3559" opacity=".7"/><circle cx="50" cy="105" r="14" fill="#101820"/><circle cx="150" cy="105" r="14" fill="#101820"/></svg>
+        <form class="filters-bar" id="filters-form" onsubmit="return false;">
+            <div class="filters-bar__row">
+                <div class="filters-bar__field filters-bar__field--grow">
+                    <label for="f-q">Søg</label>
+                    <input id="f-q" name="q" type="search" placeholder="Mærke eller model — fx Toyota">
                 </div>
-                <div class="car__body">
-                    <h3 class="car__title">Volkswagen Passat Variant</h3>
-                    <div class="car__sub">2.0 TDI Comfortline DSG</div>
-                    <div class="car__specs">
-                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>2018</span>
-                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>132.000 km</span>
-                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V8l9-6 9 6v14"/><path d="M9 22v-8h6v8"/></svg>Diesel</span>
-                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Automatgear</span>
-                    </div>
-                    <div class="car__foot">
-                        <div class="car__price">169.900 kr.</div>
-                        <a href="kontakt.html" class="btn btn--primary">Forhør</a>
-                    </div>
+                <div class="filters-bar__field">
+                    <label for="f-brand">Mærke</label>
+                    <select id="f-brand" name="brand"><option value="">Alle mærker</option></select>
                 </div>
-            </article>
+                <div class="filters-bar__field">
+                    <label for="f-fuel">Brændstof</label>
+                    <select id="f-fuel" name="fuel"><option value="">Alle</option></select>
+                </div>
+                <div class="filters-bar__field">
+                    <label for="f-gear">Gear</label>
+                    <select id="f-gear" name="gearbox"><option value="">Alle</option></select>
+                </div>
+                <div class="filters-bar__field">
+                    <label for="f-cat">Type</label>
+                    <select id="f-cat" name="category">
+                        <option value="">Alle typer</option>
+                        <option value="familie">Familiebiler</option>
+                        <option value="forste">Førstegangsbiler</option>
+                        <option value="miljo">Miljøvenlige</option>
+                        <option value="luksus">Luksus</option>
+                        <option value="dagligdag">Dagligdag</option>
+                    </select>
+                </div>
+            </div>
 
-            <article class="car" data-category="familie luksus">
-                <div class="car__media">
-                    <span class="car__tag">Topstand</span>
-                    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 95 L25 60 Q40 40 70 38 L130 36 Q160 38 175 60 L190 95 L190 105 L10 105 Z" fill="#1a2532"/><path d="M40 60 L70 42 L130 40 L160 60 L160 90 L40 90 Z" fill="#c79c3a" opacity=".55"/><circle cx="50" cy="105" r="14" fill="#101820"/><circle cx="150" cy="105" r="14" fill="#101820"/></svg>
+            <div class="filters-bar__row">
+                <div class="filters-bar__field">
+                    <label for="f-year-min">Årgang fra</label>
+                    <input id="f-year-min" name="year_min" type="number" min="1980" placeholder="2010">
                 </div>
-                <div class="car__body">
-                    <h3 class="car__title">BMW 520d Touring</h3>
-                    <div class="car__sub">M-Sport, læder, navi</div>
-                    <div class="car__specs">
-                        <span>2019</span><span>118.500 km</span><span>Diesel</span><span>Automatgear</span>
-                    </div>
-                    <div class="car__foot">
-                        <div class="car__price">289.900 kr.</div>
-                        <a href="kontakt.html" class="btn btn--primary">Forhør</a>
-                    </div>
+                <div class="filters-bar__field">
+                    <label for="f-year-max">Årgang til</label>
+                    <input id="f-year-max" name="year_max" type="number" min="1980" placeholder="2026">
                 </div>
-            </article>
+                <div class="filters-bar__field">
+                    <label for="f-price-min">Pris fra (kr.)</label>
+                    <input id="f-price-min" name="price_min" type="number" min="0" step="1000" placeholder="0">
+                </div>
+                <div class="filters-bar__field">
+                    <label for="f-price-max">Pris til (kr.)</label>
+                    <input id="f-price-max" name="price_max" type="number" min="0" step="1000" placeholder="500.000">
+                </div>
+                <div class="filters-bar__field">
+                    <label for="f-km-max">Maks. km</label>
+                    <input id="f-km-max" name="km_max" type="number" min="0" step="1000" placeholder="200.000">
+                </div>
+                <div class="filters-bar__field">
+                    <label for="f-sort">Sortér</label>
+                    <select id="f-sort" name="sort">
+                        <option value="newest">Årgang nyeste først</option>
+                        <option value="oldest">Årgang ældste først</option>
+                        <option value="price_asc">Pris laveste først</option>
+                        <option value="price_desc">Pris højeste først</option>
+                        <option value="km_asc">Km lavest først</option>
+                        <option value="km_desc">Km højeste først</option>
+                    </select>
+                </div>
+            </div>
 
-            <article class="car" data-category="forste dagligdag">
-                <div class="car__media">
-                    <span class="car__tag">Skarpt prissat</span>
-                    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 95 L25 60 Q40 40 70 38 L130 36 Q160 38 175 60 L190 95 L190 105 L10 105 Z" fill="#cb4d4d"/><path d="M40 60 L70 42 L130 40 L160 60 L160 90 L40 90 Z" fill="#0d3559" opacity=".7"/><circle cx="50" cy="105" r="14" fill="#101820"/><circle cx="150" cy="105" r="14" fill="#101820"/></svg>
-                </div>
-                <div class="car__body">
-                    <h3 class="car__title">Toyota Yaris</h3>
-                    <div class="car__sub">1.0 VVT-i Active</div>
-                    <div class="car__specs">
-                        <span>2017</span><span>96.200 km</span><span>Benzin</span><span>Manuel</span>
-                    </div>
-                    <div class="car__foot">
-                        <div class="car__price">79.900 kr.</div>
-                        <a href="kontakt.html" class="btn btn--primary">Forhør</a>
-                    </div>
-                </div>
-            </article>
+            <div class="filters-bar__actions">
+                <button type="button" id="filters-reset" class="btn btn--ghost">Nulstil</button>
+                <span class="filters-bar__count" id="filters-count">… af … biler</span>
+            </div>
+        </form>
 
-            <article class="car" data-category="miljo dagligdag">
-                <div class="car__media">
-                    <span class="car__tag">Hybrid</span>
-                    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 95 L25 60 Q40 40 70 38 L130 36 Q160 38 175 60 L190 95 L190 105 L10 105 Z" fill="#cfe7d6"/><path d="M40 60 L70 42 L130 40 L160 60 L160 90 L40 90 Z" fill="#2f7d4f" opacity=".75"/><circle cx="50" cy="105" r="14" fill="#101820"/><circle cx="150" cy="105" r="14" fill="#101820"/></svg>
-                </div>
-                <div class="car__body">
-                    <h3 class="car__title">Toyota Corolla TS</h3>
-                    <div class="car__sub">1.8 Hybrid Style</div>
-                    <div class="car__specs">
-                        <span>2020</span><span>74.000 km</span><span>Hybrid</span><span>Automatgear</span>
-                    </div>
-                    <div class="car__foot">
-                        <div class="car__price">219.900 kr.</div>
-                        <a href="kontakt.html" class="btn btn--primary">Forhør</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="car" data-category="familie">
-                <div class="car__media">
-                    <span class="car__tag">7 sæder</span>
-                    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 95 L20 50 Q35 32 70 30 L140 28 Q170 32 185 55 L195 95 L195 105 L5 105 Z" fill="#a3acb8"/><path d="M35 55 L75 38 L140 36 L165 55 L165 88 L35 88 Z" fill="#0d3559" opacity=".7"/><circle cx="45" cy="105" r="14" fill="#101820"/><circle cx="155" cy="105" r="14" fill="#101820"/></svg>
-                </div>
-                <div class="car__body">
-                    <h3 class="car__title">Ford S-Max</h3>
-                    <div class="car__sub">2.0 TDCi Titanium 7‑pers</div>
-                    <div class="car__specs">
-                        <span>2017</span><span>156.000 km</span><span>Diesel</span><span>Automatgear</span>
-                    </div>
-                    <div class="car__foot">
-                        <div class="car__price">149.900 kr.</div>
-                        <a href="kontakt.html" class="btn btn--primary">Forhør</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="car" data-category="luksus">
-                <div class="car__media">
-                    <span class="car__tag">Eksklusiv</span>
-                    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 95 L25 60 Q40 40 70 38 L130 36 Q160 38 175 60 L190 95 L190 105 L10 105 Z" fill="#0d1117"/><path d="M40 60 L70 42 L130 40 L160 60 L160 90 L40 90 Z" fill="#c79c3a" opacity=".7"/><circle cx="50" cy="105" r="14" fill="#101820"/><circle cx="150" cy="105" r="14" fill="#101820"/></svg>
-                </div>
-                <div class="car__body">
-                    <h3 class="car__title">Mercedes-Benz E 220 d</h3>
-                    <div class="car__sub">AMG Line, panorama, burmester</div>
-                    <div class="car__specs">
-                        <span>2018</span><span>142.300 km</span><span>Diesel</span><span>Automatgear</span>
-                    </div>
-                    <div class="car__foot">
-                        <div class="car__price">309.900 kr.</div>
-                        <a href="kontakt.html" class="btn btn--primary">Forhør</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="car" data-category="forste miljo">
-                <div class="car__media">
-                    <span class="car__tag">Lavt forbrug</span>
-                    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 95 L25 60 Q40 40 70 38 L130 36 Q160 38 175 60 L190 95 L190 105 L10 105 Z" fill="#e8ebf0"/><path d="M40 60 L70 42 L130 40 L160 60 L160 90 L40 90 Z" fill="#0d3559" opacity=".75"/><circle cx="50" cy="105" r="14" fill="#101820"/><circle cx="150" cy="105" r="14" fill="#101820"/></svg>
-                </div>
-                <div class="car__body">
-                    <h3 class="car__title">Volkswagen Up!</h3>
-                    <div class="car__sub">1.0 BlueMotion Move</div>
-                    <div class="car__specs">
-                        <span>2018</span><span>68.000 km</span><span>Benzin</span><span>Manuel</span>
-                    </div>
-                    <div class="car__foot">
-                        <div class="car__price">64.900 kr.</div>
-                        <a href="kontakt.html" class="btn btn--primary">Forhør</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="car" data-category="dagligdag familie">
-                <div class="car__media">
-                    <span class="car__tag">Pålidelig</span>
-                    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 95 L25 60 Q40 40 70 38 L130 36 Q160 38 175 60 L190 95 L190 105 L10 105 Z" fill="#3b475a"/><path d="M40 60 L70 42 L130 40 L160 60 L160 90 L40 90 Z" fill="#a3acb8" opacity=".75"/><circle cx="50" cy="105" r="14" fill="#101820"/><circle cx="150" cy="105" r="14" fill="#101820"/></svg>
-                </div>
-                <div class="car__body">
-                    <h3 class="car__title">Skoda Octavia</h3>
-                    <div class="car__sub">1.6 TDI Style Combi</div>
-                    <div class="car__specs">
-                        <span>2019</span><span>104.700 km</span><span>Diesel</span><span>Manuel</span>
-                    </div>
-                    <div class="car__foot">
-                        <div class="car__price">154.900 kr.</div>
-                        <a href="kontakt.html" class="btn btn--primary">Forhør</a>
-                    </div>
-                </div>
-            </article>
+        <div class="cars" id="cars-grid">
+            <p style="grid-column:1/-1;text-align:center;color:var(--color-muted)">Henter biler …</p>
         </div>
 
         <p style="text-align:center;color:var(--color-muted);margin-top:2.5rem">
@@ -273,7 +191,6 @@
     </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="js/main.js"></script>
 </body>
 </html>
