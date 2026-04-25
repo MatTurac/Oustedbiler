@@ -1,0 +1,2 @@
+# Block all direct HTTP access — these JSON files are read by PHP only.
+Require all denied

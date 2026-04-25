@@ -1,0 +1,13 @@
+# Auto-generated runtime data — never commit live admin credentials.
+data/admin.json
+
+# Uploaded car images on production (initial seed lives in /assets/cars).
+uploads/cars/*
+!uploads/cars/.htaccess
+!uploads/cars/.gitkeep
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~

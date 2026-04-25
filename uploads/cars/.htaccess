@@ -1,0 +1,13 @@
+# Block PHP execution in upload folder — only static images live here.
+<FilesMatch "\.(php|phtml|php5|phps|pl|py|cgi|asp|aspx|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Send a sensible content type for jpgs even if Apache mime config is patchy.
+<IfModule mod_mime.c>
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png  .png
+    AddType image/webp .webp
+</IfModule>
+
+Options -Indexes

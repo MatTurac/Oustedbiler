@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . '/includes/cars.php';
+
+$featured = ob_filter_cars(ob_load_cars(), ['sort' => 'newest']);
+$featured = array_slice($featured, 0, 3);
+?>
 <!doctype html>
 <html lang="da">
 <head>
@@ -36,7 +42,7 @@
 
 <header class="header">
     <div class="header__inner">
-        <a href="index.html" class="brand">
+        <a href="index.php" class="brand">
             <span class="brand__mark">OB</span>
             <span class="brand__text">
                 <span class="brand__name">Ousted Biler</span>
@@ -48,9 +54,9 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
             <ul class="nav__list">
-                <li><a href="index.html" class="nav__link is-active">Forside</a></li>
+                <li><a href="index.php" class="nav__link is-active">Forside</a></li>
                 <li><a href="om-os.html" class="nav__link">Om os</a></li>
-                <li><a href="biler.html" class="nav__link">Biler til salg</a></li>
+                <li><a href="biler.php" class="nav__link">Biler til salg</a></li>
                 <li><a href="finansiering.html" class="nav__link">Finansiering</a></li>
                 <li><a href="kontakt.html" class="nav__link">Kontakt</a></li>
             </ul>
@@ -66,41 +72,12 @@
             <h1>Gode kvalitetsbiler til&nbsp;fordelagtige priser</h1>
             <p class="hero__lead">Hos Ousted Biler finder du nøje udvalgte brugte biler — fra trofaste familievogne og første‑gangs‑biler til miljøvenlige og lækre luksusbiler. Vi klargør hver bil, så den fremstår blandt de flotteste på markedet.</p>
             <div class="hero__actions">
-                <a href="biler.html" class="btn btn--accent btn--lg">Se vores biler</a>
+                <a href="biler.php" class="btn btn--accent btn--lg">Se vores biler</a>
                 <a href="kontakt.html" class="btn btn--ghost btn--lg" style="color:#fff;border-color:rgba(255,255,255,.4)">Book et besøg</a>
             </div>
         </div>
         <div class="hero__visual">
-            <svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stop-color="#1a4d7a"/>
-                        <stop offset="100%" stop-color="#082742"/>
-                    </linearGradient>
-                    <linearGradient id="body" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stop-color="#e8ebf0"/>
-                        <stop offset="100%" stop-color="#a3acb8"/>
-                    </linearGradient>
-                </defs>
-                <rect width="600" height="450" fill="url(#sky)"/>
-                <circle cx="470" cy="100" r="55" fill="#c79c3a" opacity=".25"/>
-                <circle cx="470" cy="100" r="35" fill="#c79c3a" opacity=".5"/>
-                <path d="M0 350 L600 350 L600 450 L0 450 Z" fill="#0a1d33"/>
-                <!-- Car body -->
-                <g transform="translate(90,200)">
-                    <path d="M30 110 Q40 60 100 50 L160 30 Q220 10 300 20 L370 50 Q400 60 410 110 L410 160 L30 160 Z" fill="url(#body)"/>
-                    <path d="M110 55 L160 35 Q220 18 290 28 L350 55 L350 105 L110 105 Z" fill="#0d3559" opacity=".75"/>
-                    <line x1="225" y1="30" x2="225" y2="105" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
-                    <rect x="30" y="115" width="380" height="14" fill="#0d3559"/>
-                    <!-- Wheels -->
-                    <circle cx="110" cy="160" r="32" fill="#101820"/>
-                    <circle cx="110" cy="160" r="14" fill="#3b475a"/>
-                    <circle cx="330" cy="160" r="32" fill="#101820"/>
-                    <circle cx="330" cy="160" r="14" fill="#3b475a"/>
-                    <!-- Headlight glow -->
-                    <ellipse cx="408" cy="100" rx="16" ry="8" fill="#fff8d6" opacity=".9"/>
-                </g>
-            </svg>
+            <img src="assets/cars/bmw/bmw-1.jpg" alt="Klargjort bil hos Ousted Biler" loading="eager">
             <div class="hero__badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 Personlig service og rådgivning
@@ -198,7 +175,53 @@
     </div>
 </section>
 
+<?php if (!empty($featured)): ?>
 <section class="section section--alt">
+    <div class="container">
+        <div class="section__head">
+            <span class="section__eyebrow">Aktuelle biler</span>
+            <h2>Senest klar til prøvekørsel</h2>
+            <p>Et udsnit af vores udvalg — alle klargjort og klar til at blive set.</p>
+        </div>
+        <div class="cars">
+            <?php foreach ($featured as $car):
+                $thumb = $car['thumbs'][0] ?? $car['images'][0] ?? '';
+                $detailUrl = 'bil.php?slug=' . urlencode($car['slug']);
+            ?>
+                <article class="car">
+                    <a class="car__media" href="<?= htmlspecialchars($detailUrl) ?>">
+                        <?php if ($thumb): ?>
+                            <img src="<?= htmlspecialchars($thumb) ?>" alt="<?= htmlspecialchars($car['title']) ?>" loading="lazy">
+                        <?php endif; ?>
+                        <?php if (!empty($car['tag'])): ?>
+                            <span class="car__tag"><?= htmlspecialchars($car['tag']) ?></span>
+                        <?php endif; ?>
+                    </a>
+                    <div class="car__body">
+                        <h3 class="car__title"><a href="<?= htmlspecialchars($detailUrl) ?>"><?= htmlspecialchars($car['title']) ?></a></h3>
+                        <div class="car__sub"><?= htmlspecialchars($car['variant'] ?? '') ?></div>
+                        <div class="car__specs">
+                            <span><?= (int)($car['year'] ?? 0) ?: '–' ?></span>
+                            <span><?= htmlspecialchars(ob_format_km($car['km'] ?? null)) ?></span>
+                            <span><?= htmlspecialchars($car['fuel'] ?? '') ?></span>
+                            <span><?= htmlspecialchars($car['gearbox'] ?? '') ?></span>
+                        </div>
+                        <div class="car__foot">
+                            <div class="car__price"><?= htmlspecialchars(ob_format_kr($car['price'] ?? null)) ?></div>
+                            <a href="<?= htmlspecialchars($detailUrl) ?>" class="btn btn--primary">Se bil</a>
+                        </div>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <p style="text-align:center;margin-top:2.5rem">
+            <a href="biler.php" class="btn btn--ghost btn--lg">Se alle biler →</a>
+        </p>
+    </div>
+</section>
+<?php endif; ?>
+
+<section class="section">
     <div class="container">
         <div class="owner">
             <div class="owner__photo">
@@ -239,7 +262,7 @@
         </div>
         <div style="display:flex;gap:.75rem;flex-wrap:wrap">
             <a href="tel:+4560134109" class="btn btn--accent btn--lg">Ring 60 13 41 09</a>
-            <a href="biler.html" class="btn btn--ghost btn--lg" style="color:#fff;border-color:rgba(255,255,255,.4)">Se biler</a>
+            <a href="biler.php" class="btn btn--ghost btn--lg" style="color:#fff;border-color:rgba(255,255,255,.4)">Se biler</a>
         </div>
     </section>
 </div>
@@ -260,9 +283,9 @@
             <div>
                 <h4>Genveje</h4>
                 <ul>
-                    <li><a href="index.html">Forside</a></li>
+                    <li><a href="index.php">Forside</a></li>
                     <li><a href="om-os.html">Om os</a></li>
-                    <li><a href="biler.html">Biler til salg</a></li>
+                    <li><a href="biler.php">Biler til salg</a></li>
                     <li><a href="finansiering.html">Finansiering</a></li>
                     <li><a href="kontakt.html">Kontakt</a></li>
                 </ul>
