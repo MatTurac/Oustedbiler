@@ -1,0 +1,2 @@
+# PHP includes are not meant to be hit directly.
+Require all denied
